@@ -107,7 +107,7 @@ E. Noether, *Invariante Variationsprobleme* (1918) の §1–§2 の筋道を、
    J = ∂L/∂q̇·δ̄q + Lτ（`noetherCurrent`）で、これもすべての経路で成り立つ恒等式。
 5. **保存則（Erhaltungssätze）** `erhaltungssatz` / `conservation`: 解の上では ψ = 0 なので、J は定数。
 6. **古典的な例**: 空間並進（τ = 0, ξ = a）から運動量（`momentum_conservation'`）。
-   時間並進（τ = 1, ξ = 0）は自律系なら自動的に不変（`isInvariant_timeTranslation`）で、
+   時間並進（τ = 1, ξ = 0）は、L が時刻 t を直接含まなければ自動的に不変（`isInvariant_timeTranslation`）で、
    J = −(∂L/∂q̇·q̇ − L) からエネルギー保存（`energy_conservation'`）が出る。
    `Basic.lean` の形とは違い、エネルギーも同じ定理 I から得られる。
 7. **現代版との関係**: `isInvariant_of_isInfinitesimalSymmetry` は、`Basic.lean` の無限小対称性が
