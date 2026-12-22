@@ -243,7 +243,7 @@ end Particle
 def energy (L : E × E → ℝ) (q : ℝ → E) (t : ℝ) : ℝ :=
   dLdv L (q t) (deriv q t) (deriv q t) - L (q t, deriv q t)
 
-/-- **エネルギー保存則。** 自励的な Lagrangian（`t` を陽に含まない、つまり時間並進で不変）では、
+/-- **エネルギー保存則。** 時刻 `t` を直接含まない（つまり時間並進で不変な）Lagrangian では、
 エネルギーは任意の `C²` 級の解に沿って一定である。 -/
 theorem energy_conservation {L : E × E → ℝ} (hL : Differentiable ℝ L) {q : ℝ → E}
     (hEL : IsELSolution L q) (hq2 : Differentiable ℝ (deriv q)) (t₁ t₂ : ℝ) :

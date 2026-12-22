@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Noether の定理（有限次元、自励的な Lagrangian）
+# Noether の定理（有限次元、時刻 `t` を直接含まない Lagrangian）
 
 配位空間は実ノルム空間 `E`（例：`ℝⁿ = EuclideanSpace ℝ (Fin n)`）。
 Lagrangian は関数 `L : E × E → ℝ`、`L (q, q̇)` とする。
