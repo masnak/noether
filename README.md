@@ -12,6 +12,7 @@ Lagrangian の場合について Lean 4 + Mathlib で形式化したもの。`so
 - `Noether/Basic.lean` … 定義と本体の定理 `Noether.noether`
 - `Noether/Examples.lean` … 応用（運動量・角運動量・エネルギー保存、自由粒子）
 - `Noether/Original.lean` … 1918 年の原論文の議論の流れに沿った再構成（下記）
+- `Noether/Action.lean` … 停留作用の原理と Euler–Lagrange 方程式の同値性（下記）
 
 ## 設定
 
@@ -44,7 +45,7 @@ def IsELSolution (L : E × E → ℝ) (q : ℝ → E) : Prop :=
 
 `deriv q t` が速度 q̇(t)。`HasDerivAt f f' t` は「`f` は `t` で微分可能で、微分係数は `f'`」
 という Mathlib の述語。ここでは `f` の値が線形汎関数なので、微分係数 `f'` も線形汎関数になる。
-したがって 2 行目は d/dt (∂L/∂q̇) = ∂L/∂q そのもの。作用原理からの導出は扱わず、仮定にしている。
+したがって 2 行目は d/dt (∂L/∂q̇) = ∂L/∂q そのもの。ここでは仮定にしている。停留作用の原理からの導出は `Noether/Action.lean` で証明する。
 
 ### 対称性（無限小変換）
 
@@ -116,10 +117,21 @@ E. Noether, *Invariante Variationsprobleme* (1918) の §1–§2 の筋道を、
 扱っていないもの: 定理 II（無限群。場、つまり独立変数が複数の場合に意味を持つ）、
 逆定理（§3 以降）、発散対称性（Bessel-Hagen 1921）。
 
+## 停留作用の原理との関係（`Noether/Action.lean`）
+
+作用 `S[q] = ∫ L(q, q̇) dt` が、両端を固定したどんな滑らかな変分 η についても停留する
+（ε ↦ S[q + εη] の ε = 0 での微分が 0）ことを `IsStationary L q` とする。L と q が C² 級のとき:
+
+- `hasDerivAt_action`: 作用の第 1 変分は `∫ (∂L/∂q·η + ∂L/∂q̇·η̇) dt`
+- `integral_variationOfF`: 部分積分（`lagrange_identity` を積分したもの）
+- `eq_zero_of_integral_eq_zero`: 変分法の基本補題
+- `isELSolution_iff_isStationary`: Euler–Lagrange 方程式 ⇔ 停留作用の原理
+- `noether_of_isStationary`: 停留作用の原理から出発した Noether の定理
+
 ## 範囲と制限
 
 - 本体の定理は対称性を無限小（1 次）の形で仮定している。有限変換の族からこの条件を導く部分は、
   並進と線形変換の族（回転など）について証明した。一般の非線形な族では混合偏微分の交換が要るので、
   今回は扱っていない。
-- EL 方程式は仮定であり、作用の停留条件からの導出は範囲外。
+- 本体の定理 `noether` では EL 方程式を仮定する。停留作用の原理との同値性は、L と q が C² 級の場合に証明した。
 - L は時間に陽に依存しない場合のみ扱う。
